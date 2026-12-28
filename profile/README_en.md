@@ -4,13 +4,29 @@
 
 [简体中文](https://github.com/mrXena) · English
 
-mrXena develops and maintains [mrX](https://github.com/mrXena/mrX), a modular C framework and toolchain for bare-metal and RTOS firmware. It helps teams reuse application code across hardware platforms while keeping their existing vendor SDKs, startup code and build systems.
+mrXena is the open source organization behind [**mrX**](https://github.com/mrXena/mrX). We maintain the framework, development tools, platform ports and optional components. Built for bare-metal and RTOS projects, mrX helps teams reuse firmware across hardware platforms and product lines.
 
-## Design
+Embedded products often change chips, go through board revisions or ship in several hardware variants. When application modules call vendor SDKs directly and each module carries its own pin assignments, device settings and initialization logic, a board revision can affect many features at once. mrX keeps hardware differences in platform code and board descriptions so products can share application logic, drivers and tests.
 
-mrX separates the interfaces applications use from their hardware implementations. Applications access peripherals through a common device model. Platform packages connect that model to the hardware and vendor SDKs, so most porting work stays in the platform code and board configuration.
+The **C framework** runs on the target and provides common system services and device interfaces. The **Python toolchain** runs on the development host and manages dependencies, configures features and compiles board descriptions before the firmware build. Teams can track these files alongside their source code and see which features and hardware resources each product uses.
 
-Projects use **Kconfig** to select features and set resource limits, and **HardTree** to describe devices and their connections on a board. The framework, platforms and components are maintained independently, so teams can pin and update each dependency separately.
+## Framework design
+
+### Adopt mrX incrementally
+
+Keep your startup code, vendor SDK and build system, and start with the services your project needs. mrX provides object management, software timers, work queues and memory management, along with a standalone C library, a device driver framework and a virtual file system. Use **Kconfig** to choose what to compile and adjust resource limits to fit the target's memory and performance requirements.
+
+### A common device model
+
+mrX defines an interface for each device class and manages device registration, lookup and lifetimes. Platform packages connect those interfaces to the chip and vendor SDK. Drivers for external devices use the framework's bus interfaces, so the same driver can run on any platform that provides the required bus capabilities.
+
+### Board descriptions separate from drivers
+
+**HardTree** describes which devices are present on a board, how they connect and which resources they use. The compiler checks each description and generates a C header before the build. Board variants can share driver implementations while keeping their own descriptions, making hardware differences easy to compare during code review.
+
+### Independent releases and testing
+
+The framework, platforms and components are versioned independently. An application can record package sources and tested revisions in `packages.toml` so developers and CI install the same versions. Unit tests, cross-repository integration tests and benchmarks help teams check behavior, performance and firmware size when upgrading dependencies.
 
 ## Explore the project
 
