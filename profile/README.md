@@ -8,7 +8,7 @@ mrXena 是 [**mrX**](https://github.com/mrXena/mrX) 的开源开发组织，负�
 
 嵌入式产品在迭代中经常需要更换芯片、调整板级设计，或同时维护多种硬件版本。当应用代码直接依赖厂商 SDK，且引脚分配、设备参数和初始化逻辑散落在各个模块中时，一次硬件改版就可能牵动多个功能。mrX 的设计目标是让这些变化尽量留在平台实现和板级配置中，让不同产品能够共享应用逻辑、驱动和测试。
 
-mrX 由两部分组成。**C 框架**运行在目标设备上，为应用提供统一的系统服务和设备接口。**Python 工具链**运行在开发主机上，负责管理依赖、配置功能和编译硬件描述。团队可以将这些配置与源码一起纳入版本管理，直接对照不同产品启用的功能和占用的硬件资源。
+mrX 由两部分组成。**C 框架**运行在目标设备上，为应用提供统一的系统服务和设备接口。**Python 工具链** 运行在开发主机上，负责管理依赖、配置功能和编译硬件描述。团队可以将这些配置与源码一起纳入版本管理，直接对照不同产品启用的功能和占用的硬件资源。
 
 ## 框架设计
 
@@ -30,13 +30,13 @@ mrX 按设备类别定义公共接口，统一管理设备的注册、查找和�
 
 ## 项目导航
 
-| 入口 | 职责 |
-|---|---|
-| [mrX 主仓库](https://github.com/mrXena/mrX) | 提供内核服务、独立 C 库、设备驱动框架、虚拟文件系统和开发工具。 |
-| [平台适配](https://github.com/orgs/mrXena/repositories?q=platform-%20in%3Aname) | 为目标环境实现时钟、中断和外设接口，提供移植说明与配置示例。 |
-| [扩展组件](https://github.com/orgs/mrXena/repositories?q=component-%20in%3Aname) | 提供可独立安装的外接芯片驱动和软件库。 |
+| 入口                                                                             | 职责                                                            |
+|----------------------------------------------------------------------------------|-----------------------------------------------------------------|
+| [mrX 主仓库](https://github.com/mrXena/mrX)                                      | 提供内核服务、独立 C 库、设备驱动框架、虚拟文件系统和开发工具。 |
+| [平台适配](https://github.com/orgs/mrXena/repositories?q=platform-%20in%3Aname)  | 为目标环境实现时钟、中断和外设接口，提供移植说明与配置示例。    |
+| [扩展组件](https://github.com/orgs/mrXena/repositories?q=component-%20in%3Aname) | 提供可独立安装的外接芯片驱动和软件库。                          |
 
-一个工程选择一个平台包，可同时使用多个组件包。首次接入请阅读[工程接入指南](https://github.com/mrXena/mrX/blob/master/document/usage.md)，已有工程可查阅[包管理](https://github.com/mrXena/mrX/blob/master/document/scripts/package/package.md)和[文档索引](https://github.com/mrXena/mrX/blob/master/document/README.md)。
+一个工程选择一个平台包，可同时使用多个组件包。首次接入请阅读[工程接入指南](https://github.com/mrXena/mrX/blob/develop/documents/usage.md)，已有工程可查阅[包管理](https://github.com/mrXena/mrX/blob/develop/documents/scripts/package/package.md) 和[文档索引](https://github.com/mrXena/mrX/blob/develop/documents/README.md)。
 
 ## 参与开发
 
