@@ -2,7 +2,7 @@
 
 **mrX — Modular by Design. Portable by Nature.**
 
-[简体中文](https://github.com/mrXena) · English
+[简体中文](https://github.com/mrXena) | English
 
 mrXena is the open source organization behind [
 **mrX**](https://github.com/mrXena/mrX). We maintain the framework, development
@@ -60,11 +60,16 @@ firmware size when upgrading dependencies.
 
 ## Explore the project
 
-| Repository group                                                                   | What it provides                                                                                                   |
-|------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
-| [mrX framework](https://github.com/mrXena/mrX/blob/master/README_en.md)            | Kernel services, a standalone C library, the device driver framework, a virtual file system and development tools. |
-| [Platforms](https://github.com/orgs/mrXena/repositories?q=platform-%20in%3Aname)   | Clock, interrupt and peripheral implementations for each target, with porting notes and configuration examples.    |
-| [Components](https://github.com/orgs/mrXena/repositories?q=component-%20in%3Aname) | Individually installable drivers for external devices and optional software libraries.                             |
+| Repository | Documentation | CI |
+|---|---|---|
+| [mrX](https://github.com/mrXena/mrX/blob/main/README_en.md) | [mrX](https://github.com/mrXena/mrX/blob/main/documents/README.md) | [CI](https://github.com/mrXena/mrX/blob/main/ci/README.md) |
+| [platform-st](https://github.com/mrXena/platform-st/blob/main/README_en.md) | [STM32](https://github.com/mrXena/platform-st/blob/main/documents/README.md) | [CI](https://github.com/mrXena/platform-st/blob/main/ci/README.md) |
+| [platform-wch](https://github.com/mrXena/platform-wch/blob/main/README_en.md) | [CH32](https://github.com/mrXena/platform-wch/blob/main/documents/README.md) | [CI](https://github.com/mrXena/platform-wch/blob/main/ci/README.md) |
+| [platform-xilinx](https://github.com/mrXena/platform-xilinx/blob/main/README_en.md) | [Zynq-7000](https://github.com/mrXena/platform-xilinx/blob/main/documents/README.md) | [CI](https://github.com/mrXena/platform-xilinx/blob/main/ci/README.md) |
+| [platform-windows](https://github.com/mrXena/platform-windows/blob/main/README_en.md) | [Windows](https://github.com/mrXena/platform-windows/blob/main/documents/README.md) | [CI](https://github.com/mrXena/platform-windows/blob/main/ci/README.md) |
+| [component-drivers](https://github.com/mrXena/component-drivers/blob/main/README_en.md) | [External drivers](https://github.com/mrXena/component-drivers/blob/main/documents/README.md) | [CI](https://github.com/mrXena/component-drivers/blob/main/ci/README.md) |
+| [component-crypto](https://github.com/mrXena/component-crypto/blob/main/README_en.md) | [Crypto](https://github.com/mrXena/component-crypto/blob/main/documents/README.md) | [CI](https://github.com/mrXena/component-crypto/blob/main/ci/README.md) |
+| [component-xvm](https://github.com/mrXena/component-xvm/blob/main/README_en.md) | [XVM](https://github.com/mrXena/component-xvm/blob/main/documents/README.md) | [CI](https://github.com/mrXena/component-xvm/blob/main/ci/README.md) |
 
 Choose one platform package and add any components your project needs. Start
 with
@@ -83,4 +88,4 @@ or component, open an issue in its repository with the relevant versions and
 steps to reproduce the problem.
 
 mrX is licensed under
-the [Apache License 2.0](https://github.com/mrXena/mrX/blob/master/LICENSE).
+the [Apache License 2.0](https://github.com/mrXena/mrX/blob/main/LICENSE).

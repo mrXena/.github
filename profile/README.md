@@ -2,7 +2,7 @@
 
 **mrX — Modular by Design. Portable by Nature.**
 
-简体中文 · [English](https://github.com/mrXena/.github/blob/main/profile/README_en.md)
+简体中文 | [English](https://github.com/mrXena/.github/blob/main/profile/README_en.md)
 
 mrXena 是 [**mrX**](https://github.com/mrXena/mrX) 的开源开发组织，负责框架、开发工具、平台适配与扩展组件的维护。mrX 是一套面向裸机和 RTOS 工程的模块化 C 框架与工具链，帮助开发者在不同硬件和产品之间复用固件代码。
 
@@ -30,11 +30,16 @@ mrX 按设备类别定义公共接口，统一管理设备的注册、查找和�
 
 ## 项目导航
 
-| 入口                                                                             | 职责                                                            |
-|----------------------------------------------------------------------------------|-----------------------------------------------------------------|
-| [mrX 主仓库](https://github.com/mrXena/mrX)                                      | 提供内核服务、独立 C 库、设备驱动框架、虚拟文件系统和开发工具。 |
-| [平台适配](https://github.com/orgs/mrXena/repositories?q=platform-%20in%3Aname)  | 为目标环境实现时钟、中断和外设接口，提供移植说明与配置示例。    |
-| [扩展组件](https://github.com/orgs/mrXena/repositories?q=component-%20in%3Aname) | 提供可独立安装的外接芯片驱动和软件库。                          |
+| 仓库 | 文档入口 | 持续集成 |
+|---|---|---|
+| [mrX](https://github.com/mrXena/mrX) | [mrX](https://github.com/mrXena/mrX/blob/main/documents/README.md) | [CI](https://github.com/mrXena/mrX/blob/main/ci/README.md) |
+| [platform-st](https://github.com/mrXena/platform-st) | [STM32](https://github.com/mrXena/platform-st/blob/main/documents/README.md) | [CI](https://github.com/mrXena/platform-st/blob/main/ci/README.md) |
+| [platform-wch](https://github.com/mrXena/platform-wch) | [CH32](https://github.com/mrXena/platform-wch/blob/main/documents/README.md) | [CI](https://github.com/mrXena/platform-wch/blob/main/ci/README.md) |
+| [platform-xilinx](https://github.com/mrXena/platform-xilinx) | [Zynq-7000](https://github.com/mrXena/platform-xilinx/blob/main/documents/README.md) | [CI](https://github.com/mrXena/platform-xilinx/blob/main/ci/README.md) |
+| [platform-windows](https://github.com/mrXena/platform-windows) | [Windows](https://github.com/mrXena/platform-windows/blob/main/documents/README.md) | [CI](https://github.com/mrXena/platform-windows/blob/main/ci/README.md) |
+| [component-drivers](https://github.com/mrXena/component-drivers) | [外接芯片驱动](https://github.com/mrXena/component-drivers/blob/main/documents/README.md) | [CI](https://github.com/mrXena/component-drivers/blob/main/ci/README.md) |
+| [component-crypto](https://github.com/mrXena/component-crypto) | [密码组件](https://github.com/mrXena/component-crypto/blob/main/documents/README.md) | [CI](https://github.com/mrXena/component-crypto/blob/main/ci/README.md) |
+| [component-xvm](https://github.com/mrXena/component-xvm) | [XVM](https://github.com/mrXena/component-xvm/blob/main/documents/README.md) | [CI](https://github.com/mrXena/component-xvm/blob/main/ci/README.md) |
 
 一个工程选择一个平台包，可同时使用多个组件包。首次接入请阅读[工程接入指南](https://github.com/mrXena/mrX/blob/develop/documents/usage.md)，已有工程可查阅[包管理](https://github.com/mrXena/mrX/blob/develop/documents/scripts/package/package.md) 和[文档索引](https://github.com/mrXena/mrX/blob/develop/documents/README.md)。
 
@@ -42,4 +47,4 @@ mrX 按设备类别定义公共接口，统一管理设备的注册、查找和�
 
 欢迎贡献平台适配、组件、测试和文档。公共接口与工具链问题请提交到 [mrX Issues](https://github.com/mrXena/mrX/issues)，特定平台或组件的问题请在对应仓库反馈，并附上版本信息和复现步骤。
 
-mrX 采用 [Apache License 2.0](https://github.com/mrXena/mrX/blob/master/LICENSE)。
+mrX 采用 [Apache License 2.0](https://github.com/mrXena/mrX/blob/main/LICENSE)。
