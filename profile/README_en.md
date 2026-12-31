@@ -1,91 +1,72 @@
 # mrXena
 
-**mrX — Modular by Design. Portable by Nature.**
+<p align="left">
+  <a href="https://github.com/mrXena/mrX"><img src="https://img.shields.io/badge/Core-mrX-00599C?style=flat-square&logo=github" alt="mrX"></a>
+  <a href="https://github.com/mrXena/mrX/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square" alt="License"></a>
+  <img src="https://img.shields.io/badge/Language-C99-00599C?style=flat-square" alt="Language">
+  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+</p>
 
-[简体中文](https://github.com/mrXena) | English
+[简体中文](https://github.com/mrXena/.github/blob/main/profile/README.md) | English
 
-mrXena is the open source organization behind [
-**mrX**](https://github.com/mrXena/mrX). We maintain the framework, development
-tools, platform ports and optional components. Built for bare-metal and RTOS
-projects, mrX helps teams reuse firmware across hardware platforms and product
-lines.
+**mrXena** is the open-source organization behind [**mrX**](https://github.com/mrXena/mrX), a modular C infrastructure framework and host toolchain for bare-metal and RTOS firmware. Unified port contracts, device models, and hardware descriptions help teams reuse application code across chips and boards.
 
-Embedded products often change chips, go through board revisions or ship in
-several hardware variants. When application modules call vendor SDKs directly
-and each module carries its own pin assignments, device settings and
-initialization logic, a board revision can affect many features at once. mrX
-keeps hardware differences in platform code and board descriptions so products
-can share application logic, drivers and tests.
+## Ecosystem Architecture
 
-The **C framework** runs on the target and provides common system services and
-device interfaces. The **Python toolchain** runs on the development host and
-manages dependencies, configures features and compiles board descriptions before
-the firmware build. Teams can track these files alongside their source code and
-see which features and hardware resources each product uses.
+```text
+  +-------------------------------------------------------------------+
+  |               Your Application Project (Business Code)            |
+  +---------------------------------+---------------------------------+
+                                    | Kconfig / HardTree / packages.toml
+                                    v
+  +-------------------------------------------------------------------+
+  |                          mrX Core (mrX)                           |
+  |          kernel / libc / drivers / fs / tests / scripts           |
+  +---------------------------------+---------------------------------+
+                                    | package install / sync
+                   +----------------+----------------+
+                   v                                 v
+  +---------------------------------+ +-------------------------------+
+  | Platforms (1 per project)       | | Components (install as needed)|
+  | platform-st     (STM32)         | | component-drivers (11 ICs)    |
+  | platform-wch    (CH32)          | | component-crypto  (SHA/ECC)   |
+  | platform-xilinx (Zynq-7000)     | | component-xvm     (RV32 VM)   |
+  | platform-windows (PC Sim)       | |                               |
+  +---------------------------------+ +-------------------------------+
+```
 
-## Framework design
+## Core Design
 
-### Adopt mrX incrementally
+- **On-Demand & Low Intrusion**: Keep your existing directory layout, startup code, and vendor SDK; control features and resource budgets through Kconfig (`MR_USE_*` / `MR_CFG_*`).
+- **Unified Device Model**: Standard peripheral interfaces and lifecycles let platform backends handle on-chip peripherals while external chip drivers stay portable across platforms.
+- **Hardware Decoupled from Drivers**: HardTree (`.hts`) centralizes board-level devices and resource bindings; HTC compiles it into `mr_hardgen.h` so drivers stay shared across board revisions.
+- **Independent Versioning**: Framework, platforms, and components evolve in separate repositories, pinned in `packages.toml` and verified with unit tests and cross-repo CI.
 
-Keep your startup code, vendor SDK and build system, and start with the services
-your project needs. mrX provides object management, software timers, work queues
-and memory management, along with a standalone C library, a device driver
-framework and a virtual file system. Use **Kconfig** to choose what to compile
-and adjust resource limits to fit the target's memory and performance
-requirements.
+## Repository Navigation
 
-### A common device model
+| Category | Repository | Docs | CI | Description |
+|:---|:---|:---|:---|:---|
+| **Core** | [mrX](https://github.com/mrXena/mrX) | [Docs](https://github.com/mrXena/mrX/blob/main/documents/README.md) | [CI](https://github.com/mrXena/mrX/blob/main/ci/README.md) | Kernel, libc, driver framework, VFS, and host CLI |
+| **Platform** | [platform-st](https://github.com/mrXena/platform-st) | [Docs](https://github.com/mrXena/platform-st/blob/main/documents/README.md) | [CI](https://github.com/mrXena/platform-st/blob/main/ci/README.md) | STM32 Cortex-M (STM32Cube HAL) |
+| **Platform** | [platform-wch](https://github.com/mrXena/platform-wch) | [Docs](https://github.com/mrXena/platform-wch/blob/main/documents/README.md) | [CI](https://github.com/mrXena/platform-wch/blob/main/ci/README.md) | WCH CH32 RISC-V (WCH EVT SDK) |
+| **Platform** | [platform-xilinx](https://github.com/mrXena/platform-xilinx) | [Docs](https://github.com/mrXena/platform-xilinx/blob/main/documents/README.md) | [CI](https://github.com/mrXena/platform-xilinx/blob/main/ci/README.md) | Zynq-7000 Cortex-A9 CPU0 (Classic Vitis BSP) |
+| **Platform** | [platform-windows](https://github.com/mrXena/platform-windows) | [Docs](https://github.com/mrXena/platform-windows/blob/main/documents/README.md) | [CI](https://github.com/mrXena/platform-windows/blob/main/ci/README.md) | Windows host simulation and driver testing |
+| **Component** | [component-drivers](https://github.com/mrXena/component-drivers) | [Docs](https://github.com/mrXena/component-drivers/blob/main/documents/README.md) | [CI](https://github.com/mrXena/component-drivers/blob/main/ci/README.md) | External GPIO / ADC / DAC / PWM / Flash chip drivers |
+| **Component** | [component-crypto](https://github.com/mrXena/component-crypto) | [Docs](https://github.com/mrXena/component-crypto/blob/main/documents/README.md) | [CI](https://github.com/mrXena/component-crypto/blob/main/ci/README.md) | SHA-256, HMAC-SHA-256, P-256, and ECDSA verification |
+| **Component** | [component-xvm](https://github.com/mrXena/component-xvm) | [Docs](https://github.com/mrXena/component-xvm/blob/main/documents/README.md) | [CI](https://github.com/mrXena/component-xvm/blob/main/ci/README.md) | Extensible VM, VIDL compiler, and RV32 backend |
 
-mrX defines an interface for each device class and manages device registration,
-lookup and lifetimes. Platform packages connect those interfaces to the chip and
-vendor SDK. Drivers for external devices use the framework's bus interfaces, so
-the same driver can run on any platform that provides the required bus
-capabilities.
+## Quick Start
 
-### Board descriptions separate from drivers
+Pick one **platform package** per project and install as many **component packages** as you need. Start with the [mrX Quick Start](https://github.com/mrXena/mrX/blob/main/README_en.md#quick-start), then explore:
 
-**HardTree** describes which devices are present on a board, how they connect
-and which resources they use. The compiler checks each description and generates
-a C header before the build. Board variants can share driver implementations
-while keeping their own descriptions, making hardware differences easy to
-compare during code review.
-
-### Independent releases and testing
-
-The framework, platforms and components are versioned independently. An
-application can record package sources and tested revisions in `packages.toml`
-so developers and CI install the same versions. Unit tests, cross-repository
-integration tests and benchmarks help teams check behavior, performance and
-firmware size when upgrading dependencies.
-
-## Explore the project
-
-| Repository | Documentation | CI |
-|---|---|---|
-| [mrX](https://github.com/mrXena/mrX/blob/main/README_en.md) | [mrX](https://github.com/mrXena/mrX/blob/main/documents/README.md) | [CI](https://github.com/mrXena/mrX/blob/main/ci/README.md) |
-| [platform-st](https://github.com/mrXena/platform-st/blob/main/README_en.md) | [STM32](https://github.com/mrXena/platform-st/blob/main/documents/README.md) | [CI](https://github.com/mrXena/platform-st/blob/main/ci/README.md) |
-| [platform-wch](https://github.com/mrXena/platform-wch/blob/main/README_en.md) | [CH32](https://github.com/mrXena/platform-wch/blob/main/documents/README.md) | [CI](https://github.com/mrXena/platform-wch/blob/main/ci/README.md) |
-| [platform-xilinx](https://github.com/mrXena/platform-xilinx/blob/main/README_en.md) | [Zynq-7000](https://github.com/mrXena/platform-xilinx/blob/main/documents/README.md) | [CI](https://github.com/mrXena/platform-xilinx/blob/main/ci/README.md) |
-| [platform-windows](https://github.com/mrXena/platform-windows/blob/main/README_en.md) | [Windows](https://github.com/mrXena/platform-windows/blob/main/documents/README.md) | [CI](https://github.com/mrXena/platform-windows/blob/main/ci/README.md) |
-| [component-drivers](https://github.com/mrXena/component-drivers/blob/main/README_en.md) | [External drivers](https://github.com/mrXena/component-drivers/blob/main/documents/README.md) | [CI](https://github.com/mrXena/component-drivers/blob/main/ci/README.md) |
-| [component-crypto](https://github.com/mrXena/component-crypto/blob/main/README_en.md) | [Crypto](https://github.com/mrXena/component-crypto/blob/main/documents/README.md) | [CI](https://github.com/mrXena/component-crypto/blob/main/ci/README.md) |
-| [component-xvm](https://github.com/mrXena/component-xvm/blob/main/README_en.md) | [XVM](https://github.com/mrXena/component-xvm/blob/main/documents/README.md) | [CI](https://github.com/mrXena/component-xvm/blob/main/ci/README.md) |
-
-Choose one platform package and add any components your project needs. Start
-with
-the [integration guide](https://github.com/mrXena/mrX/blob/develop/documents/usage.md),
-or browse
-the [package guide](https://github.com/mrXena/mrX/blob/develop/documents/scripts/package/package.md)
-and [documentation index](https://github.com/mrXena/mrX/blob/develop/documents/README.md).
-These detailed guides are in Chinese.
+- [Usage Guide](https://github.com/mrXena/mrX/blob/develop/documents/usage.md)
+- [Package Management](https://github.com/mrXena/mrX/blob/develop/documents/scripts/package/package.md)
+- [Documentation Index](https://github.com/mrXena/mrX/blob/main/documents/README.md)
 
 ## Contributing
 
-Contributions to platform ports, components, tests and documentation are
-welcome. Report shared API and tooling issues
-in [mrX Issues](https://github.com/mrXena/mrX/issues). For a specific platform
-or component, open an issue in its repository with the relevant versions and
-steps to reproduce the problem.
+Contributions of platform ports, components, tests, and documentation are welcome. File framework and toolchain issues in [mrX Issues](https://github.com/mrXena/mrX/issues), and platform- or component-specific issues in the corresponding repository with version and reproduction details.
 
-mrX is licensed under
-the [Apache License 2.0](https://github.com/mrXena/mrX/blob/main/LICENSE).
+## License
+
+Repositories under mrXena are licensed under the [Apache-2.0](https://github.com/mrXena/mrX/blob/main/LICENSE) License.
